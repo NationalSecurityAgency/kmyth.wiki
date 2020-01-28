@@ -53,7 +53,9 @@ Key design goals for Kmyth:
 * [Programmatic API](kmyth-tpm2-details#programmatic-api)
 * [File Structure for .ski](kmyth-tpm2-details#file-structure)
 -->
-#### [Helpful Links](helpful-links)  
+#### Related Information
+* [Helpful Links](helpful-links)
+* [Setting up the SIMP TPM 1.2 Simulator](Setting-up-the-SIMP-TPM-Simulator#Setting-up-the-SIMP-TPM-1.2-Simulator)
 
 ----
 

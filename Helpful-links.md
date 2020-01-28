@@ -24,6 +24,11 @@
   *  [OSS implementation of the TCG TPM2 Access Broker & Resource Management Daemon (tpm2-abrmd)](https://github.com/tpm2-software/tpm2-abrmd)
   *  [Small Troubleshooting IBM Guide](http://www.ibm.com/support/knowledgecenter/linuxonibm/liaai.ecrypts/liaaiecryptfstroub.htm)
   *  [Doxygen example](http://fnch.users.sourceforge.net/doxygen_c.html)
+* TPM Emulators
+  *  [SIMP TPM 1.2 Simulator](https://github.com/simp/simp-tpm12-simulator)
+  *  [IBM Software TPM 2.0](https://sourceforge.net/projects/ibmswtpm2)
+  *  [Microsoft TPM 2.0 Simulator](https://github.com/Microsoft/ms-tpm-20-ref/tree/master/TPMCmd/Simulator)
+  *  [SIMP TPM 2 Simulator](https://github.com/simp/simp-tpm2-simulator)
 * Other
   *  [NIST SP 800-147](http://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-147.pdf)
   *  [NIST SP 800-155](http://csrc.nist.gov/publications/drafts/800-155/draft-SP800-155_Dec2011.pdf)
@@ -32,9 +37,7 @@
   *  [OASIS KMIP v2.0 Specification](https://docs.oasis-open.org/kmip/kmip-spec/v2.0/csd01/kmip-spec-v2.0-csd01.html)
   *  [OpenKMIP](https://github.com/OpenKMIP)
   *  [OpenKMIP on PyPi](https://pypi.python.org/pypi/PyKMIP)
-  *  [TPM tools (trousers)](http://trousers.sourceforge.net/man.html)
   *  [TPM2 tools (tpm2-tools)](https://github.com/tpm2-software/tpm2-tools)
-  *  [IBM's Software TPM 2.0](https://sourceforge.net/projects/ibmswtpm2)
-  *  [Microsoft TPM 2.0 Simulator](https://github.com/Microsoft/ms-tpm-20-ref/tree/master/TPMCmd/Simulator)
   *  [TLS on Wikipedia](https://en.wikipedia.org/wiki/Transport_Layer_Security)
   *  [A Practical Guide to TPM 2.0](http://link.springer.com/book/10.1007/978-1-4302-6584-9)
+
