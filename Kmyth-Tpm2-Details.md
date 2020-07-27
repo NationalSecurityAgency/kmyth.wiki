@@ -1,29 +1,90 @@
 This page is specifically about the TPM 2.0. For TPM 1.2's see [here.](kmyth-tpm1-details)
 
 ## Enabling the TPM 2.0
+### TPM 2.0 Tools (Intel) 
+
+* the *tpm2-abrmd* binary is used to start the TPM Access Broker (TAB) and
+Resource Manager (RM) daemon.
+
+* The *tpm2_takeownership* binary can be used to set (change) the TPM's owner
+(storage) and endorsement hierarchy passwords (empty string by default),
+as well as the lockout authorization value.
+
+### TPM 2.0 Resource Manager (Intel)
+
+* Can be run on either emulator or device. 
+
+* Must be run in root if running on device.
+
+* Must be in white list group or root to run. 
+
+* To white list a group do the following:
+
+  * In /etc/dbus-1/system.d/tpm2-abrmd.conf add:
+  ```
+        <policy group="[insert name of group here]">
+        <allow own="com.intel.tss2.Tabrmd">
+        </policy>
+  ```
+
+  * Then reset connection (e.g., dzdo pkill -HUP dbus-daemon)
+
+### TPM 2.0 emulator
+
+* [IBM's TPM 2.0 emulator](https://sourceforge.net/projects/ibmswtpm2/)
+defaults to using:
+
+  * hostname : 127.0.0.1 (or local host) 
+
+  * port : 2321 (tpm command) and 2322 (platform)
+
+* Microsoft provides
+  [the official TCG reference implementation of the TPM 2.0 Specification](https://github.com/microsoft/ms-tpm-20-ref).
+  The project includes Windows (Visual Studio) and Linux (autotools) build
+  scripts. Kmyth has not yet been tested using this TPM 2.0 simulator (mssim).
+
 
 
 ## Kmyth Tools
 
 
 ### kmyth-seal  
-1. Create the Client Wrapping Key
-2. Encrypt the Client Authentication Private Key using the Client Wrapping Key and the specified cipher suite
-3. Create the Storage Key
-4. Seal the Client Wrapping Key using the Storage Key
-5. Clear the Client Wrapping Key from memory within kmyth-seal
-6. Clear the Client Authentication Private key from memory within kmyth-seal
-7. Record the encrypted Storage Key, the cipher suite used by the Client Wrapping Key, the encrypted Client Wrapping Key, and the encrypted CAPK in a file
 
-The files containing the recorded information are known as .ski files, and their format is [described below](kmyth-tpm2-details#file-structure). The format of the .ski files does change between the TPM 1.2 and TPM 2.0.
+This tool will *kmyth-seal* a file using the TPM 2.0. In TPM parlance,
+'sealing' typically refers to encrypting the file using a key known only to
+that TPM (i.e., binding that data to a specific TPM) and imposing system state
+criteria (i.e., Platform Configuration Register or PCR constraints) on the
+decryption of that data. While *kmyth-seal* utilizes the TPM's capability to
+'seal' and/or 'bind' under the hood, it references the entire process used to
+create a .ski file result. This includes:
+* generation and use of a wrapping key to symmetrically encrypt the input data
+* use of the TPM to derive the Kmyth SRK as a primary key 
+* use of the TPM to create a Kmyth SK that is sealed to the SRK with an
+authorization policy
+* use of the TPM to seal the symmetric wrapping key to the SK and an
+authorization policy
+* compilation of the encrypted secret being protected (e.g., CAPK), TPM sealed
+storage key, TPM sealed symmetric key, and the symmetric cipher specification
+into a .ski file to facilitate the ability to later *kmyth-unseal* it
 
 ### kmyth-unseal  
-1. Read and parse the .ski file
-2. Unseal the Client Wrapping Key
-3. Decrypt the Client Authentication Private Key
-4. Clear the Client Wrapping Key from memory within kmyth-unseal
-5. Output the Client Authentication Private Key (to a file to stdout)
-6. Clear the Client Authentication Private key from memory within kmyth-unseal
+This tool will *kmyth-unseal* a file using the TPM 2.0. In TPM parlance,
+'unsealing' typically refers to decrypting 'sealed' input data using a key
+known only to that TPM (i.e., the encrypted input is 'bound' to a specific TPM)
+while imposing system state criteria (i.e., Platform Configuration Register or
+PCR constraints) on the ability to decrypt. While *kmyth-unseal* utilizes the
+TPM's capability to 'unseal' under the hood, it references the entire process
+used to recover Kmyth protected secret data (e.g., a CAPK) from a .ski file
+input. This includes:
+* recovery of data contained in the input .ski file
+* use of the TPM and its Kmyth SRK to recover the Kmyth SK
+* loading the recovered Kmyth SK into the TPM
+* use of the TPM and loaded Kmyth SK to recover the symmetric wrapping key
+* use of the symmetric wrapping key and the cipher specification
+to recover the 'kmyth-sealed' secret
+* providing the recovered result to the user in the required format
+(e.g., a file)  
+
 
 ### kmyth-getkey  
 1. Use the kmyth-unseal process to access the Client Authentication Private Key
