@@ -43,12 +43,13 @@ This function initializes the TPM by creating the required context, and it is ne
 
 There are other tools available for creating objects:
 
-int tpm2_kmyth_create_sk(TSS2_SYS_CONTEXT * sapi_ctx, TPM2_HANDLE srk_handle, TPM2B_AUTH srk_authVal,TPM2B_AUTH sk_authVal,
-                         TPML_PCR_SELECTION sk_pcrList,TPM2B_DIGEST sk_authPolicy, TPM2_HANDLE * sk_handle, TPM2B_PRIVATE * sk_private, TPM2B_PUBLIC * sk_public)
-int tpm2_kmyth_create_object(TSS2_SYS_CONTEXT * sapi_ctx, SESSION * createObjectAuthSession, TPM2_HANDLE parent_handle, TPM2B_AUTH parent_auth,
-                             TPML_PCR_SELECTION parent_pcrList, TPM2B_SENSITIVE_CREATE object_sensitive, TPM2B_PUBLIC object_template,
-                             TPML_PCR_SELECTION object_pcrSelect, TPM2_HANDLE object_dest_handle, TPM2B_PRIVATE * object_private,
-                             TPM2B_PUBLIC * object_public)
+    int tpm2_kmyth_create_sk(TSS2_SYS_CONTEXT * sapi_ctx, TPM2_HANDLE srk_handle, TPM2B_AUTH srk_authVal,TPM2B_AUTH sk_authVal,
+                             TPML_PCR_SELECTION sk_pcrList,TPM2B_DIGEST sk_authPolicy, TPM2_HANDLE * sk_handle, TPM2B_PRIVATE * sk_private,
+                             TPM2B_PUBLIC * sk_public)
+    int tpm2_kmyth_create_object(TSS2_SYS_CONTEXT * sapi_ctx, SESSION * createObjectAuthSession, TPM2_HANDLE parent_handle, 
+                                 TPM2B_AUTH parent_auth, TPML_PCR_SELECTION parent_pcrList, TPM2B_SENSITIVE_CREATE object_sensitive, 
+                                 TPM2B_PUBLIC object_template, TPML_PCR_SELECTION object_pcrSelect, TPM2_HANDLE object_dest_handle, 
+                                 TPM2B_PRIVATE * object_private, TPM2B_PUBLIC * object_public)
 
 These tools create objects used by the TPM. In the case of these two, they create the storage key and data object to be encrypted, and they 
 handle the details of object creation for the developer. 
