@@ -30,11 +30,11 @@ Key design goals for Kmyth:
   * [kmyth-seal](kmyth-command-line-tools#kmyth-seal-tpm-1-2)
   * [kmyth-unseal](kmyth-command-line-tools#kmyth-unseal-tpm-1-2)
   * [kmyth-getkey](kmyth-command-line-tools#kmyth-getkey-tpm-1-2)
-<!-- * [Kmyth for TPM 2.0](kmyth-command-line-tools#kmyth-for-tpm-2-0)  
+* [Kmyth for TPM 2.0](kmyth-command-line-tools#kmyth-for-tpm-2-0)  
   * [kmyth-seal](kmyth-command-line-tools#kmyth-seal-tpm-2-0)
   * [kmyth-unseal](kmyth-command-line-tools#kmyth-unseal-tpm-2-0)
   * [kmyth-getkey](kmyth-command-line-tools#kmyth-getkey-tpm-2-0)  
--->
+
 #### [Kmyth TPM 1.2 Details](kmyth-tpm1-details)
 * [Enabling the TPM 1.2](kmyth-tpm1-details#enabling-the-tpm-1-2)
 * [Kmyth Tools](kmyth-tpm1-details#kmyth-tools)
