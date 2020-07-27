@@ -1,9 +1,9 @@
-This page is designed to give insight into the intended use of Kmyth along with the processes involved. The processes described on this page should generalize to implementations using <!--both TPM 1.2 and TPM 2.0-->TPM 1.2. Note that we denote the kmyth tool with all lower case letters, while Kmyth refers to the project.
+This page is designed to give insight into the intended use of Kmyth along with the processes involved. The processes described on this page should generalize to implementations using either TPM 1.2 or TPM 2.0. Note that we denote the kmyth tool with all lower case letters, while Kmyth refers to the project.
 
 For more details on TPM-specific implementations, see:
 
 [TPM 1.2](kmyth-tpm1-details): &nbsp; [kmyth-seal](kmyth-tpm1-details#kmyth-seal) &nbsp; &nbsp;[kmyth-unseal](kmyth-tpm1-details#kmyth-unseal) &nbsp; &nbsp;[kmyth-getkey](kmyth-tpm1-details#kmyth-getkey)  
-<!--[TPM 2.0](kmyth-tpm2-details): &nbsp; [kmyth-seal](kmyth-tpm2-details#kmyth-seal) &nbsp; &nbsp;[kmyth-unseal](kmyth-tpm2-details#kmyth-unseal) &nbsp; &nbsp;[kmyth-getkey](kmyth-tpm2-details#kmyth-getkey)  -->
+[TPM 2.0](kmyth-tpm2-details): &nbsp; [kmyth-seal](kmyth-tpm2-details#kmyth-seal) &nbsp; &nbsp;[kmyth-unseal](kmyth-tpm2-details#kmyth-unseal) &nbsp; &nbsp;[kmyth-getkey](kmyth-tpm2-details#kmyth-getkey)
 
 
 ## Kmyth Components
